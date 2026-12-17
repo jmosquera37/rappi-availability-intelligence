@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Rappi Availability Intelligence",
-  description: "Dashboard y análisis de la métrica synthetic_monitoring_visible_stores.",
+  description: "Dashboard de monitoreo para la métrica synthetic_monitoring_visible_stores (observaciones en America/Bogota).",
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className="antialiased bg-slate-50 text-slate-900">{children}</body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

@@ -3,13 +3,67 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --bg: #0b0f14;
+  --bg-elev: #121922;
+  --bg-elev-2: #18212c;
+  --fg: #eef2f7;
+  --muted: #9aa7b5;
+  --border: #233041;
+  --accent: #ff441f;
+  --accent-soft: rgba(255, 68, 31, 0.14);
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: var(--fg);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(255, 68, 31, 0.16), transparent 60%),
+    radial-gradient(800px 400px at 10% 0%, rgba(255, 120, 80, 0.08), transparent 55%),
+    var(--bg);
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
     "Segoe UI Emoji";
+}
+
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: rgba(255, 68, 31, 0.35);
+  color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0f141b; }
+::-webkit-scrollbar-thumb { background: #2a3748; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #3a4b61; }
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border bg-[#121922]/90 shadow-[0_1px_0_rgba(255,255,255,0.03),0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur;
+    border-color: #233041;
+  }
+  .panel-muted {
+    @apply rounded-xl border bg-[#0f151d] border-[#223042];
+  }
+  .kpi-card {
+    @apply panel p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3a4a5f] hover:shadow-[0_8px_30px_rgba(0,0,0,0.35)];
+  }
+  .label {
+    @apply text-xs font-medium uppercase tracking-[0.08em] text-slate-400;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-[#ff441f] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ff5a3a] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-lg border border-[#33455c] bg-[#141c26] px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-[#1a2431] hover:border-[#48607e] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .input {
+    @apply w-full rounded-lg border border-[#2a3a4f] bg-[#0f151d] px-3 py-2 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-[#ff6a4f] focus:ring-2 focus:ring-[#ff441f]/25;
+  }
 }
