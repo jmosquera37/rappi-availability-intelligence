@@ -23,8 +23,8 @@ function parseCsvLine(line: string): string[] {
 }
 
 function resolveDataPath(): string {
-  // Resolve relative to the project working directory (works in Next dev/build and tests).
-  return path.resolve(process.cwd(), DATASET_FILE);
+  // Static, scoped path so Next/Turbopack file tracing can include only the dataset.
+  return path.join(process.cwd(), "data", "availability_clean.csv");
 }
 
 /**
@@ -35,7 +35,8 @@ export function loadAvailabilityDataset(options?: { forceReload?: boolean; fileP
   if (cached && !options?.forceReload && !options?.filePath) return cached;
 
   const filePath = options?.filePath ?? resolveDataPath();
-  const raw = fs.readFileSync(filePath, "utf8");
+  // turbopackIgnore: true - path is static/scoped to data/availability_clean.csv; avoid tracing whole project.
+  const raw = fs.readFileSync(filePath as fs.PathOrFileDescriptor, "utf8");
   const lines = raw.split("\n").filter((l) => l.trim().length > 0);
   if (lines.length === 0) {
     throw new Error(`CSV is empty: ${filePath}`);
