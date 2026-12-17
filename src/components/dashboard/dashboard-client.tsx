@@ -9,6 +9,7 @@ import {
   Clock3,
   Database,
   LayoutDashboard,
+  MessageCircle,
   RefreshCw,
   TrendingDown,
   TrendingUp,
@@ -28,6 +29,7 @@ import {
 } from "recharts";
 import type { DailyPoint, DashboardResponse, TemporalPoint } from "@/lib/analytics/dashboard";
 import { formatCompactNumber, formatNumber } from "@/lib/format/number";
+import AvailabilityChat from "@/components/chat/availability-chat";
 
 type LoadState = "idle" | "loading" | "ready" | "error";
 
@@ -35,6 +37,7 @@ const NAV_ITEMS = [
   { label: "Resumen", icon: LayoutDashboard, href: "#overview" },
   { label: "Tendencia", icon: Activity, href: "#trend" },
   { label: "Calidad de datos", icon: Database, href: "#quality" },
+  { label: "Asistente", icon: MessageCircle, href: "#assistant" },
 ];
 
 function toDateInputValue(date: string): string {
@@ -635,6 +638,13 @@ export default function DashboardClient() {
               )}
             </div>
           </section>
+
+          <div id="assistant" className="scroll-mt-6">
+            <AvailabilityChat
+              range={{ fromDate: appliedFrom, toDate: appliedTo }}
+              enabled={!!data && !!appliedFrom && !!appliedTo}
+            />
+          </div>
 
           {/* Notes / disclaimers */}
           <section className="mt-6 panel p-5">
