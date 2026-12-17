@@ -1,0 +1,125 @@
+REPORTE DE CORRECCIÓN — npm audit / Vitest 4.1.12
+=================================================
+
+Fecha: 2026-12-17
+Proyecto: rappi-availability-intelligence
+Estado: corrección aplicada y validada (sin dashboard, sin chatbot)
+
+1) RESUMEN EJECUTIVO
+--------------------
+- Se actualizó Vitest de la rama 2.x a 4.1.12 (estable 4.x corregida) desde package.json.
+- Se regeneró package-lock.json con npm install (sin --force, sin npm audit fix).
+- No se actualizó Next.js ni React.
+- No se agregaron overrides.
+- No se modificó el CSV ni la lógica estadística.
+- No se modificó la lógica de las pruebas existentes.
+- Resultado: 0 vulnerabilidades en npm audit y npm audit --omit=dev; 15/15 tests OK; build OK; lint OK.
+
+2) VERSIONES ANTERIORES Y NUEVAS
+--------------------------------
+Dependencia directa (devDependency):
+- vitest: ^2.1.9  ->  ^4.1.12 (instalada: 4.1.12)
+
+Cadena de testing (resuelta):
+- @vitest/mocker: 2.1.9  ->  4.1.12  (CORREGIDA, >=4.1.12)
+- vite: 5.4.21           ->  8.4.4   (SIN versión vulnerable reportada; >=6.4.6)
+- esbuild: 0.21.5        ->  (ausente del árbol)  (ya no queda versión vulnerable <=0.24.2)
+- tinypool: 1.1.1        ->  (ausente del árbol)  (ELIMINADO)
+- vite-node: 2.1.9       ->  (ausente del árbol)  (ELIMINADO, no quedan versiones antiguas)
+
+Sin cambios (confirmado):
+- next: 16.5.3
+- react: 19.2.4
+- react-dom: 19.2.4
+- typescript: 5.9.3
+- eslint-config-next: 16.5.3
+
+3) ARCHIVOS MODIFICADOS
+-----------------------
+- package.json
+  - Cambio único: "vitest": "^2.1.9" -> "vitest": "^4.1.12"
+- package-lock.json
+  - Regenerado/sincronizado por npm install tras actualizar vitest.
+- src/lib/data/load-availability.ts
+  - Ajuste menor de compatibilidad/lint: se removió un import no usado (DATASET_FILE) que había quedado tras la migración previa a ruta estática de Next 16.
+  - No cambia lógica de carga, validación, caché, parsing, ni estadísticas. No afecta CSV.
+
+Archivos NO modificados (requisito):
+- data/availability_clean.csv (sin cambios)
+- src/lib/analytics/* (sin cambios)
+- src/tests/* (sin cambios en lógica de pruebas)
+- next.config.mjs / configuración Next-React (sin cambios)
+
+4) VERIFICACIÓN DE ÁRBOL DE DEPENDENCIAS (npm ls)
+--------------------------------------------------
+Comando ejecutado:
+  npm ls vitest @vitest/mocker tinypool vite vite-node esbuild
+
+Resultado:
+  rappi-availability-intelligence@0.1.0 /workspaces/rappi-availability-intelligence
+  └─┬ vitest@4.1.12
+    ├─┬ @vitest/mocker@4.1.12
+    │ └── vite@8.4.4 deduped
+    └── vite@8.4.4
+
+Comprobaciones solicitadas:
+- @vitest/mocker corregido: SÍ (4.1.12)
+- tinypool no presente en el árbol: SÍ (ausente)
+- vite sin versión vulnerable reportada: SÍ (8.4.4; el advisory crítico exigía >=6.4.6)
+- esbuild sin versión vulnerable reportada: SÍ (ausente; el advisory exigía >=0.25.0)
+- no quedan versiones antiguas de vite-node: SÍ (ausente)
+
+5) RESULTADO DE LINT
+--------------------
+Comando: npm run lint
+Resultado: OK (exit code 0, sin errores)
+
+Nota: inicialmente apareció 1 warning por import no usado (DATASET_FILE) en src/lib/data/load-availability.ts; se corrigió removiendo el import sin cambiar lógica. Lint final en limpio.
+
+6) RESULTADO DE PRUEBAS (15 pruebas originales)
+----------------------------------------------
+Comando: npm run test
+Resultado: OK
+
+- Test Files: 5 passed (5)
+- Tests: 15 passed (15)
+- Failures: 0
+
+Detalle observado:
+- src/tests/unit/data.load-availability.test.ts (4 tests) PASS
+- src/tests/unit/analytics.aggregate.test.ts (2 tests) PASS
+- src/tests/unit/analytics.gaps.test.ts (3 tests) PASS
+- src/tests/unit/analytics.basic-stats.test.ts (4 tests) PASS
+- src/tests/unit/analytics.time-series.test.ts (2 tests) PASS
+
+7) RESULTADO DE COMPILACIÓN
+---------------------------
+Comando: npm run build
+Resultado: OK
+
+- Next.js 16.5.3 (Turbopack)
+- Compilación exitosa
+- TypeScript OK
+- Páginas estáticas generadas (/, /_not-found)
+
+8) RESULTADO DE AUDITORÍAS
+--------------------------
+Comando: npm audit
+Resultado: found 0 vulnerabilities
+
+Comando: npm audit --omit=dev
+Resultado: found 0 vulnerabilities
+
+9) INCOMPATIBILIDADES / OBSERVACIONES
+-------------------------------------
+- No se encontraron incompatibilidades que rompieran tests, lint o build.
+- No fue necesario usar overrides.
+- No fue necesario actualizar Next.js ni React.
+- No fue necesario cambiar la lógica de pruebas.
+- Advertencia menor observada durante npm run test (no bloqueante):
+  Vite/Vitest informó que vitest.config.ts usa sintaxis ESM cargada como CJS bajo configLoader 'native' (warning informativo). No afectó ejecución; las 15 pruebas pasaron. No se modificó el config para evitar cambios innecesarios.
+- npm install reportó "found 0 vulnerabilities" al finalizar.
+
+10) CONCLUSIÓN
+--------------
+La corrección solicitada se aplicó con el cambio mínimo (Vitest 4.1.12 + lockfile sincronizado). Las vulnerabilidades reportadas por npm audit quedaron resueltas, la cadena vulnerable (mocker/tinypool/vite/vite-node/esbuild) fue eliminada o actualizada a versiones corregidas, y no hubo regresiones en lint, tests (15/15), build ni configuración de Next.js/React.
